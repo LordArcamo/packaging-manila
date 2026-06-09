@@ -1,0 +1,297 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CTASection from "../components/CTASection.astro";
+import ProductCard from "../components/ProductCard.astro";
+import ProductPlaceholder from "../components/ProductPlaceholder.astro";
+import Icon from "../components/Icon.astro";
+import { collections, featuredProducts, priceFrom } from "../data/catalog";
+import { placeholderKind } from "../lib/visual";
+import { site, currency } from "../data/site";
+import { valueProps, processSteps, testimonials } from "../data/content";
+
+const featured = featuredProducts();
+const hero = featured[0];
+---
+
+<Layout
+  title={site.name}
+  description={site.description}
+>
+  <!-- ───────────────── Hero ───────────────── -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-clay/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -left-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-olive/10 blur-3xl"></div>
+
+    <div class="container-px grid items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <div>
+        <p class="eyebrow animate-fade-up">Philippines' packaging partner</p>
+        <h1 class="mt-5 text-balance text-5xl leading-[1.02] sm:text-6xl lg:text-[4.2rem]">
+          Premium packaging,
+          <span class="text-clay-deep">made approachable.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-soft">
+          Pouches, coffee bags, vacuum bags, and custom packaging for Filipino
+          food and lifestyle brands — competitive pricing, refreshingly low
+          minimums, and turnaround you can plan around.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/shop" class="btn-primary">Browse products</a>
+          <a href="/custom-packaging" class="btn-outline">Start a custom order</a>
+        </div>
+
+        <dl class="mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
+          {site.stats.map((s) => (
+            <div>
+              <dt class="font-display text-2xl text-ink">{s.value}</dt>
+              <dd class="mt-1 text-xs leading-snug text-ink-muted">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <!-- Hero visual -->
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div class="relative aspect-[4/5] animate-fade-up">
+          <!-- back cards -->
+          <div class="absolute left-0 top-8 h-[78%] w-[46%] -rotate-6 overflow-hidden rounded-2xl border border-line shadow-soft">
+            <ProductPlaceholder kind="box" swatch="#5B4A3A" label="Coffee" class="h-full w-full" />
+          </div>
+          <div class="absolute right-0 top-4 h-[80%] w-[46%] rotate-6 overflow-hidden rounded-2xl border border-line shadow-soft">
+            <ProductPlaceholder kind="vacuum" swatch="#3E5147" label="Vacuum" class="h-full w-full" />
+          </div>
+          <!-- front card -->
+          <div class="absolute inset-x-[18%] bottom-0 top-[6%] overflow-hidden rounded-2xl border border-line shadow-lift">
+            <ProductPlaceholder
+              kind={placeholderKind(hero.slug, hero.collection)}
+              swatch={hero.swatch}
+              label={hero.name}
+              class="h-full w-full"
+            />
+          </div>
+
+          <!-- floating chips -->
+          <div class="absolute -left-3 top-2 rounded-full bg-paper px-4 py-2 text-sm font-medium shadow-lift sm:-left-6">
+            <span class="text-ink-muted">From </span>
+            <span class="font-display text-base text-clay-deep">{currency.format(priceFrom(hero))}</span>
+          </div>
+          <div class="absolute -bottom-3 right-2 flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper shadow-lift sm:right-0">
+            <Icon name="check" size={16} class="text-clay-soft" />
+            Low minimum orders
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── Word marquee ─────────── -->
+  <div class="border-y border-line bg-paper-soft/60">
+    <div class="container-px flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-5 text-sm text-ink-muted">
+      <span class="font-medium text-ink-soft">Trusted by</span>
+      {["coffee roasters", "bakeries", "granola makers", "pet-treat brands", "meat & seafood shops", "home cooks"].map((w, i) => (
+        <span class="flex items-center gap-8">
+          {i > 0 && <span class="h-1 w-1 rounded-full bg-clay/50"></span>}
+          <span>{w}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- ─────────── Collections ─────────── -->
+  <section class="container-px py-20 lg:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="Shop by category"
+        title="The right format for what you make"
+        intro="From shelf-ready stand-up pouches to freezer-grade vacuum bags, every category is stocked plain and ready to print."
+      />
+      <a href="/shop" class="link-underline hidden text-sm font-medium text-ink-soft sm:inline-flex">
+        View all products &rarr;
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {collections.map((c, i) => (
+        <a
+          href={`/collections/${c.slug}`}
+          class="group relative flex flex-col overflow-hidden rounded-xl2 border border-line bg-white transition hover:shadow-lift"
+          data-reveal
+          style={`--reveal-delay:${i * 60}ms`}
+        >
+          <div class="relative aspect-[16/10] overflow-hidden bg-paper-soft">
+            <div class="h-full w-full transition-transform duration-700 ease-smooth group-hover:scale-105">
+              <ProductPlaceholder kind={placeholderKind("", c.slug)} swatch={c.swatch} label={c.name} class="h-full w-full" />
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-display text-xl">{c.name}</h3>
+            <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink-muted">{c.short}</p>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-clay-deep">
+              Explore
+              <Icon name="arrow" size={16} class="transition group-hover:translate-x-1" />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─────────── Best sellers ─────────── -->
+  <section class="bg-paper-soft/50 py-20 lg:py-28">
+    <div class="container-px">
+      <SectionHeading
+        eyebrow="Best sellers"
+        title="What Filipino brands order most"
+        intro="Our most-requested formats — stocked plain for quick orders and ready for custom printing."
+        align="center"
+        class="mx-auto"
+      />
+      <div class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {featured.map((p, i) => (
+          <div data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <ProductCard product={p} />
+          </div>
+        ))}
+      </div>
+      <div class="mt-12 text-center">
+        <a href="/shop" class="btn-outline">See the full catalog</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── Value props ─────────── -->
+  <section class="container-px py-20 lg:py-28">
+    <SectionHeading
+      eyebrow="Why Packaging Depot Manila"
+      title="Big-brand packaging, small-batch friendly"
+      align="center"
+      class="mx-auto"
+    />
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {valueProps.map((v, i) => (
+        <div class="card-surface bg-white p-6" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-clay/10 text-clay-deep">
+            <Icon name={v.icon} size={22} />
+          </span>
+          <h3 class="mt-5 font-display text-lg">{v.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{v.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─────────── Custom highlight ─────────── -->
+  <section class="container-px py-8 lg:py-14">
+    <div class="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-line bg-white lg:grid-cols-2">
+      <div class="p-8 sm:p-12 lg:p-16" data-reveal>
+        <p class="eyebrow">Custom packaging</p>
+        <h2 class="mt-4 text-balance text-3xl sm:text-4xl">Your brand, printed beautifully — from just 500 pieces</h2>
+        <p class="mt-4 text-pretty leading-relaxed text-ink-soft">
+          Choose your format, size, and finish; send your artwork; and we handle
+          the rest. Up to 9-color printing, matte and gloss films, kraft, foil
+          liners, windows, valves, and resealable closures.
+        </p>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {["Low 500-pc minimums", "Up to 9-color printing", "Custom sizes & finishes", "Artwork guidance included"].map((f) => (
+            <li class="flex items-start gap-2.5 text-sm text-ink-soft">
+              <Icon name="check" size={18} class="mt-0.5 shrink-0 text-clay-deep" />
+              {f}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/custom-packaging" class="btn-primary">How custom works</a>
+          <a href="/contact" class="btn-ghost">Request a quote</a>
+        </div>
+      </div>
+      <div class="relative h-72 lg:h-full">
+        <div class="absolute inset-0 grid grid-cols-3 gap-3 p-6">
+          <div class="overflow-hidden rounded-xl border border-line"><ProductPlaceholder kind="pouch" swatch="#B4633E" label="Brand A" class="h-full w-full" /></div>
+          <div class="mt-8 overflow-hidden rounded-xl border border-line"><ProductPlaceholder kind="box" swatch="#5B6149" label="Brand B" class="h-full w-full" /></div>
+          <div class="overflow-hidden rounded-xl border border-line"><ProductPlaceholder kind="spout" swatch="#2F6E8C" label="Brand C" class="h-full w-full" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── Process ─────────── -->
+  <section class="container-px py-20 lg:py-28">
+    <SectionHeading
+      eyebrow="How it works"
+      title="From idea to delivered in four steps"
+      align="center"
+      class="mx-auto"
+    />
+    <ol class="mt-12 grid gap-6 md:grid-cols-4">
+      {processSteps.map((s, i) => (
+        <li class="relative" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <div class="card-surface h-full bg-white p-6">
+            <span class="font-display text-3xl text-clay/50">{s.n}</span>
+            <h3 class="mt-3 font-display text-lg">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ─────────── Testimonials ─────────── -->
+  <section class="bg-ink py-20 text-paper lg:py-28">
+    <div class="container-px">
+      <p class="eyebrow justify-center text-clay-soft">In their words</p>
+      <h2 class="mx-auto mt-4 max-w-2xl text-balance text-center text-3xl text-paper sm:text-4xl">
+        Brands keep coming back
+      </h2>
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        {testimonials.map((t, i) => (
+          <figure class="flex h-full flex-col rounded-2xl border border-paper/12 bg-paper/5 p-7" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <div class="flex gap-1 text-clay-soft" aria-hidden="true">
+              {Array.from({ length: 5 }).map(() => (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+              ))}
+            </div>
+            <blockquote class="mt-5 flex-1 text-pretty leading-relaxed text-paper/85">"{t.quote}"</blockquote>
+            <figcaption class="mt-6 text-sm">
+              <span class="font-medium text-paper">{t.author}</span>
+              <span class="block text-paper/50">{t.location}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── FAQ teaser + CTA ─────────── -->
+  <section class="container-px py-20 lg:py-28">
+    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+      <SectionHeading
+        eyebrow="Good to know"
+        title="Answers to the questions we hear most"
+        intro="Still unsure about formats, minimums, or lead times? We're happy to help you spec it out."
+      />
+      <div class="divide-y divide-line border-y border-line">
+        {[
+          { q: "What's your minimum order?", a: "Stock from 100 pieces; custom-printed from 500 — among the lowest minimums around." },
+          { q: "Do you print custom designs?", a: "Yes — up to 9 colors, with custom sizes, finishes, and closures. Send artwork and we'll guide you." },
+          { q: "How fast can I get my order?", a: "Plain stock ships in days; custom runs take about 3–4 weeks from approved artwork." },
+        ].map((f) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-ink marker:hidden">
+              {f.q}
+              <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line text-ink-muted transition group-open:rotate-45 group-open:border-clay group-open:text-clay">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </summary>
+            <p class="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">{f.a}</p>
+          </details>
+        ))}
+        <div class="py-5">
+          <a href="/faq" class="link-underline text-sm font-medium text-clay-deep">Read all FAQs &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+  <div class="pb-24"></div>
+</Layout>

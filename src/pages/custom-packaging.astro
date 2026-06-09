@@ -1,0 +1,128 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ProductPlaceholder from "../components/ProductPlaceholder.astro";
+import Icon from "../components/Icon.astro";
+import { processSteps } from "../data/content";
+import { breadcrumb } from "../lib/schema";
+
+const crumb = breadcrumb([
+  { name: "Home", url: "/" },
+  { name: "Custom Packaging", url: "/custom-packaging" },
+]);
+
+const options = [
+  { icon: "box", title: "Format", text: "Stand-up, ziplock, box-bottom, side-gusset, flat, spouted, coffee, vacuum, and more." },
+  { icon: "ruler", title: "Size", text: "Custom dimensions and capacities — from 7-cm sachets to 1-kg+ bags." },
+  { icon: "palette", title: "Finish", text: "Matte, gloss, kraft, foil-lined, or clear windows — choose the feel that fits your brand." },
+  { icon: "layers", title: "Closure", text: "Ziplock, tin-tie, degassing valve, spout cap, or simple heat seal." },
+  { icon: "brush", title: "Printing", text: "Up to 9-color printing with your artwork, logos, and nutrition panels." },
+  { icon: "leaf", title: "Material", text: "Food-grade, freezer-safe, and recyclable-leaning options on request." },
+];
+
+const examples = [
+  { swatch: "#B4633E", kind: "pouch", label: "Roast" },
+  { swatch: "#5B4A3A", kind: "box", label: "Origin" },
+  { swatch: "#5B6149", kind: "pouch", label: "Grow" },
+  { swatch: "#2F6E8C", kind: "spout", label: "Pour" },
+] as const;
+---
+
+<Layout
+  title="Custom Packaging"
+  description="Custom-printed packaging from Packaging Depot Manila — up to 9-color printing, custom sizes and finishes, low 500-piece minimums. Send your artwork and get a quote."
+  jsonld={[crumb]}
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-line bg-paper-soft/50">
+    <div class="pointer-events-none absolute -right-32 -top-24 h-96 w-96 rounded-full bg-clay/10 blur-3xl"></div>
+    <div class="container-px grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-24">
+      <div>
+        <nav class="mb-5 text-xs text-ink-muted" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-ink">Home</a> <span class="mx-1.5">/</span>
+          <span class="text-ink-soft">Custom Packaging</span>
+        </nav>
+        <p class="eyebrow">Make it unmistakably yours</p>
+        <h1 class="mt-4 text-balance text-4xl sm:text-5xl lg:text-6xl">Custom packaging, from just 500 pieces</h1>
+        <p class="mt-5 max-w-xl text-pretty text-lg text-ink-soft">
+          You bring the brand, we bring the bags. Custom sizes, premium finishes,
+          and up to 9-color printing — at minimums small enough for a first run.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/contact" class="btn-primary">Request a quote</a>
+          <a href="/shop" class="btn-outline">Explore formats</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        {examples.map((e, i) => (
+          <div class={`overflow-hidden rounded-2xl border border-line shadow-soft ${i % 2 ? "mt-8" : ""}`}>
+            <ProductPlaceholder kind={e.kind} swatch={e.swatch} label={e.label} class="aspect-[4/5] w-full" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What you can customize -->
+  <section class="container-px py-20 lg:py-28">
+    <SectionHeading eyebrow="Built around your product" title="Everything you can customize" align="center" class="mx-auto" />
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {options.map((o, i) => (
+        <div class="card-surface bg-white p-6" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <span class="grid h-12 w-12 place-items-center rounded-xl bg-clay/10 text-clay-deep"><Icon name={o.icon} size={22} /></span>
+          <h3 class="mt-5 font-display text-lg">{o.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{o.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="bg-paper-soft/50 py-20 lg:py-28">
+    <div class="container-px">
+      <SectionHeading eyebrow="The process" title="Simple from brief to bags" align="center" class="mx-auto" />
+      <ol class="mt-12 grid gap-6 md:grid-cols-4">
+        {processSteps.map((s, i) => (
+          <li class="card-surface bg-white p-6" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <span class="font-display text-3xl text-clay/50">{s.n}</span>
+            <h3 class="mt-3 font-display text-lg">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- MOQ / pricing note -->
+  <section class="container-px py-20 lg:py-24">
+    <div class="grid gap-8 rounded-[2rem] border border-line bg-white p-8 sm:p-12 lg:grid-cols-3 lg:gap-12">
+      <div class="lg:col-span-2">
+        <h2 class="text-balance text-3xl">Honest minimums, transparent quotes</h2>
+        <p class="mt-4 max-w-xl text-pretty leading-relaxed text-ink-soft">
+          Custom-printed runs typically start at 500 pieces — among the lowest in
+          the market — so you can test packaging without overcommitting. We quote
+          per-piece pricing up front, including artwork setup, so there are no
+          surprises. Need help choosing a format? We'll walk you through it.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href="/contact" class="btn-clay">Send your brief</a>
+          <a href="/faq" class="btn-ghost">Read custom FAQs</a>
+        </div>
+      </div>
+      <ul class="space-y-4 border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+        {[
+          ["Low MOQ", "From 500 pieces on most formats"],
+          ["Print", "Up to 9 colors, your artwork"],
+          ["Lead time", "About 3–4 weeks after approval"],
+          ["Samples", "Stock samples available on request"],
+        ].map(([k, v]) => (
+          <li>
+            <p class="text-xs uppercase tracking-widest2 text-ink-muted">{k}</p>
+            <p class="mt-1 font-medium text-ink">{v}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <div class="pb-12"></div>
+</Layout>

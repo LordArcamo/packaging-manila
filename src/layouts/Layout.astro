@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+import BaseHead from "../components/BaseHead.astro";
+import AnnouncementBar from "../components/AnnouncementBar.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { organization, localBusiness } from "../lib/schema";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article" | "product";
+  noindex?: boolean;
+  jsonld?: Record<string, unknown>[];
+}
+
+const { jsonld = [], ...head } = Astro.props;
+const schema = [organization(), localBusiness(), ...jsonld];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {...head} jsonld={schema} />
+  </head>
+  <body class="min-h-screen antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-sm focus:text-paper"
+    >
+      Skip to content
+    </a>
+    <AnnouncementBar />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Scroll reveal — progressively enhances [data-reveal] elements.
+      const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if (els.length) {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

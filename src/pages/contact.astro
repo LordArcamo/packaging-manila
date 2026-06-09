@@ -1,0 +1,105 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import ContactForm from "../components/react/ContactForm.tsx";
+import { site } from "../data/site";
+import { breadcrumb } from "../lib/schema";
+
+const crumb = breadcrumb([
+  { name: "Home", url: "/" },
+  { name: "Contact", url: "/contact" },
+]);
+---
+
+<Layout
+  title="Contact & Quote"
+  description="Request a quote or get in touch with Packaging Depot Manila. We reply with pricing, minimums, and lead times within one business day."
+  jsonld={[crumb]}
+>
+  <section class="border-b border-line bg-paper-soft/50">
+    <div class="container-px py-14 lg:py-20">
+      <nav class="mb-5 text-xs text-ink-muted" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink">Home</a> <span class="mx-1.5">/</span>
+        <span class="text-ink-soft">Contact</span>
+      </nav>
+      <p class="eyebrow">Let's talk packaging</p>
+      <h1 class="mt-4 text-balance text-4xl sm:text-5xl">Request a quote</h1>
+      <p class="mt-4 max-w-2xl text-pretty text-lg text-ink-soft">
+        Tell us what you're packing and how much you need. We'll recommend the
+        right format and reply with pricing, minimums, and lead times — usually
+        within one business day.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-px py-14 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <!-- Form -->
+      <div>
+        <ContactForm client:load />
+      </div>
+
+      <!-- Details -->
+      <aside class="space-y-6">
+        <div class="card-surface bg-white p-6">
+          <h2 class="font-display text-xl">Reach us directly</h2>
+          <ul class="mt-5 space-y-4 text-sm">
+            <li class="flex gap-3">
+              <Icon name="phone" size={20} class="mt-0.5 shrink-0 text-clay-deep" />
+              <div>
+                <a href={site.contact.landlineHref} class="font-medium text-ink hover:text-clay-deep">{site.contact.landline}</a>
+                <p class="text-ink-muted">Landline</p>
+                <div class="mt-1 space-y-0.5">
+                  {site.contact.mobiles.map((m) => (
+                    <a href={m.href} class="block text-ink-soft hover:text-clay-deep">{m.label}</a>
+                  ))}
+                </div>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="mail" size={20} class="mt-0.5 shrink-0 text-clay-deep" />
+              <div>
+                <a href={site.contact.emailHref} class="font-medium text-ink hover:text-clay-deep">{site.contact.email}</a>
+                <p class="text-ink-muted">Email & proof of payment</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="pin" size={20} class="mt-0.5 shrink-0 text-clay-deep" />
+              <div>
+                <p class="font-medium text-ink">{site.address.locality}, {site.address.country}</p>
+                <p class="text-ink-muted">Showroom & warehouse · pickup available</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-surface bg-white p-6">
+          <h2 class="font-display text-xl">Hours</h2>
+          <ul class="mt-4 space-y-2 text-sm">
+            {site.hours.map((h) => (
+              <li class="flex justify-between gap-4">
+                <span class="text-ink-muted">{h.day}</span>
+                <span class="font-medium text-ink">{h.time}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-5 flex gap-3 border-t border-line pt-5">
+            <a href={site.socials.facebook} target="_blank" rel="noopener" class="btn-outline flex-1 !px-3 !py-2 text-sm">Facebook</a>
+            <a href={site.socials.instagram} target="_blank" rel="noopener" class="btn-outline flex-1 !px-3 !py-2 text-sm">Instagram</a>
+          </div>
+        </div>
+
+        <div class="rounded-xl2 border border-clay/25 bg-clay/5 p-6">
+          <p class="flex items-center gap-2 font-display text-lg text-ink">
+            <Icon name="clock" size={20} class="text-clay-deep" /> Fast replies
+          </p>
+          <p class="mt-2 text-sm text-ink-soft">
+            We aim to respond to every quote request within one business day, with
+            pricing, minimums, and lead times included.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <div class="pb-12"></div>
+</Layout>

@@ -1,0 +1,102 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import CTASection from "../components/CTASection.astro";
+import { collections, products } from "../data/catalog";
+import { breadcrumb } from "../lib/schema";
+
+const crumb = breadcrumb([
+  { name: "Home", url: "/" },
+  { name: "Shop", url: "/shop" },
+]);
+---
+
+<Layout
+  title="Shop all packaging"
+  description="Browse the full Packaging Depot Manila catalog — stand-up pouches, coffee bags, vacuum bags, flat & liquid pouches, clamshells, and fulfilment supplies. Low minimums, custom printing."
+  jsonld={[crumb]}
+>
+  <!-- Header -->
+  <section class="border-b border-line bg-paper-soft/50">
+    <div class="container-px py-14 lg:py-20">
+      <nav class="mb-5 text-xs text-ink-muted" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink">Home</a> <span class="mx-1.5">/</span>
+        <span class="text-ink-soft">Shop</span>
+      </nav>
+      <h1 class="text-balance text-4xl sm:text-5xl">Every format we make</h1>
+      <p class="mt-4 max-w-2xl text-pretty text-lg text-ink-soft">
+        {products.length} products across {collections.length} categories — stocked
+        plain for fast orders and ready for custom printing. Add what you need to a
+        quote and we'll reply with pricing and lead times.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-px py-12">
+    <!-- Filter pills -->
+    <div class="mb-10 flex flex-wrap gap-2" id="filters">
+      <button type="button" data-filter="all" class="filter-pill is-active">All products</button>
+      {collections.map((c) => (
+        <button type="button" data-filter={c.slug} class="filter-pill">{c.name}</button>
+      ))}
+    </div>
+
+    <div id="product-grid" class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {products.map((p) => (
+        <div class="product-item" data-collection={p.collection}>
+          <ProductCard product={p} />
+        </div>
+      ))}
+    </div>
+
+    <p id="empty-state" class="hidden py-16 text-center text-ink-muted">
+      No products in this category yet.
+    </p>
+  </section>
+
+  <CTASection />
+  <div class="pb-24"></div>
+</Layout>
+
+<style>
+  .filter-pill {
+    @apply rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft transition;
+  }
+  .filter-pill:hover {
+    @apply border-ink/30 text-ink;
+  }
+  .filter-pill.is-active {
+    @apply border-ink bg-ink text-paper;
+  }
+</style>
+
+<script>
+  const pills = document.querySelectorAll<HTMLButtonElement>(".filter-pill");
+  const items = document.querySelectorAll<HTMLElement>(".product-item");
+  const empty = document.getElementById("empty-state");
+
+  function applyFilter(value: string) {
+    let visible = 0;
+    items.forEach((item) => {
+      const show = value === "all" || item.dataset.collection === value;
+      item.classList.toggle("hidden", !show);
+      if (show) visible++;
+    });
+    empty?.classList.toggle("hidden", visible !== 0);
+  }
+
+  pills.forEach((pill) =>
+    pill.addEventListener("click", () => {
+      pills.forEach((p) => p.classList.remove("is-active"));
+      pill.classList.add("is-active");
+      applyFilter(pill.dataset.filter || "all");
+    }),
+  );
+
+  // Deep-link support: /shop#coffee-bags pre-selects a category
+  const hash = location.hash.replace("#", "");
+  if (hash) {
+    const target = document.querySelector<HTMLButtonElement>(`.filter-pill[data-filter="${hash}"]`);
+    target?.click();
+  }
+</script>

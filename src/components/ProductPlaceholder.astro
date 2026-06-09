@@ -1,0 +1,155 @@
+---
+import { shade, type Kind } from "../lib/visual";
+
+interface Props {
+  kind?: Kind;
+  swatch?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  kind = "pouch",
+  swatch = "#B4633E",
+  label = "PDM",
+  class: className = "",
+} = Astro.props;
+
+const light = shade(swatch, 0.2);
+const dark = shade(swatch, -0.18);
+const darker = shade(swatch, -0.34);
+const labelTint = shade(swatch, 0.66);
+const labelLine = shade(swatch, 0.3);
+
+// Sample bags carry the house monogram; `label` still drives the aria-label.
+const mono = "PDM";
+const uid = Math.random().toString(36).slice(2, 8);
+---
+
+<div class={`relative overflow-hidden ${className}`}>
+  <svg
+    viewBox="0 0 320 400"
+    role="img"
+    aria-label={`${label} packaging illustration`}
+    class="h-full w-full"
+    preserveAspectRatio="xMidYMid slice"
+  >
+    <defs>
+      <linearGradient id={`bg-${uid}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F4EFE5" />
+        <stop offset="1" stop-color="#E7DECE" />
+      </linearGradient>
+      <linearGradient id={`body-${uid}`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color={light} />
+        <stop offset="0.5" stop-color={swatch} />
+        <stop offset="1" stop-color={dark} />
+      </linearGradient>
+      <radialGradient id={`glow-${uid}`} cx="0.32" cy="0.26" r="0.8">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.5" />
+        <stop offset="0.55" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <rect width="320" height="400" fill={`url(#bg-${uid})`} />
+    <!-- ground shadow -->
+    <ellipse cx="160" cy="350" rx="92" ry="16" fill="#000000" opacity="0.08" />
+
+    {kind === "pouch" && (
+      <g>
+        <path d="M96 96 h128 a6 6 0 0 1 6 6 v210 a14 14 0 0 1 -14 14 h-112 a14 14 0 0 1 -14 -14 v-210 a6 6 0 0 1 6 -6 z" fill={`url(#body-${uid})`} />
+        <rect x="96" y="84" width="128" height="16" rx="3" fill={darker} />
+        <g stroke={dark} stroke-width="1" opacity="0.5">
+          <line x1="104" y1="87" x2="104" y2="97" />
+          <line x1="116" y1="87" x2="116" y2="97" />
+          <line x1="128" y1="87" x2="128" y2="97" />
+          <line x1="140" y1="87" x2="140" y2="97" />
+          <line x1="152" y1="87" x2="152" y2="97" />
+          <line x1="164" y1="87" x2="164" y2="97" />
+          <line x1="176" y1="87" x2="176" y2="97" />
+          <line x1="188" y1="87" x2="188" y2="97" />
+          <line x1="200" y1="87" x2="200" y2="97" />
+          <line x1="212" y1="87" x2="212" y2="97" />
+        </g>
+        <rect x="118" y="150" width="84" height="120" rx="8" fill={labelTint} stroke={labelLine} />
+        <text x="160" y="222" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="1" fill={dark} opacity="0.85">{mono}</text>
+        <path d="M104 320 q56 14 112 0 v6 a14 14 0 0 1 -14 8 h-84 a14 14 0 0 1 -14 -8 z" fill={darker} opacity="0.45" />
+      </g>
+    )}
+
+    {kind === "box" && (
+      <g>
+        <path d="M108 92 h104 v224 h-104 z" fill={`url(#body-${uid})`} />
+        <path d="M212 92 l16 12 v212 l-16 12 z" fill={dark} />
+        <rect x="108" y="82" width="104" height="14" rx="2" fill={darker} />
+        <rect x="128" y="150" width="64" height="120" rx="6" fill={labelTint} stroke={labelLine} />
+        <text x="160" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill={dark} opacity="0.85">{mono}</text>
+        <rect x="150" y="78" width="20" height="8" rx="2" fill={shade(swatch, 0.4)} />
+      </g>
+    )}
+
+    {kind === "vacuum" && (
+      <g>
+        <rect x="86" y="120" width="148" height="170" rx="10" fill={`url(#body-${uid})`} />
+        <rect x="86" y="120" width="148" height="170" rx="10" fill="none" stroke={darker} stroke-width="2" stroke-dasharray="2 5" opacity="0.5" />
+        <path d="M120 200 q40 -34 80 0 q-40 30 -80 0 z" fill={dark} opacity="0.55" />
+        <rect x="120" y="232" width="80" height="8" rx="4" fill={dark} opacity="0.4" />
+        <rect x="86" y="120" width="148" height="20" rx="10" fill="#ffffff" opacity="0.18" />
+      </g>
+    )}
+
+    {kind === "flat" && (
+      <g>
+        <rect x="112" y="96" width="96" height="224" rx="8" fill={`url(#body-${uid})`} />
+        <rect x="112" y="88" width="96" height="14" rx="3" fill={darker} />
+        <path d="M150 88 l10 10 l10 -10 z" fill={`url(#bg-${uid})`} />
+        <rect x="128" y="150" width="64" height="118" rx="6" fill={labelTint} stroke={labelLine} />
+        <text x="160" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill={dark} opacity="0.85">{mono}</text>
+      </g>
+    )}
+
+    {kind === "spout" && (
+      <g>
+        <rect x="120" y="70" width="16" height="26" rx="3" fill={darker} />
+        <rect x="116" y="62" width="24" height="12" rx="3" fill={dark} />
+        <path d="M100 96 h120 v204 a16 16 0 0 1 -16 16 h-88 a16 16 0 0 1 -16 -16 z" fill={`url(#body-${uid})`} />
+        <rect x="124" y="150" width="72" height="118" rx="8" fill={labelTint} stroke={labelLine} />
+        <text x="160" y="220" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill={dark} opacity="0.85">{mono}</text>
+      </g>
+    )}
+
+    {kind === "roll" && (
+      <g>
+        <rect x="104" y="120" width="112" height="170" fill={`url(#body-${uid})`} />
+        <ellipse cx="160" cy="120" rx="56" ry="20" fill={light} />
+        <ellipse cx="160" cy="290" rx="56" ry="20" fill={darker} />
+        <ellipse cx="160" cy="120" rx="22" ry="8" fill={`url(#bg-${uid})`} />
+        <ellipse cx="160" cy="120" rx="22" ry="8" fill="none" stroke={dark} opacity="0.5" />
+        <rect x="104" y="120" width="14" height="170" fill="#ffffff" opacity="0.16" />
+      </g>
+    )}
+
+    {kind === "clamshell" && (
+      <g>
+        <rect x="92" y="170" width="136" height="120" rx="12" fill="#ffffff" opacity="0.55" stroke={dark} stroke-width="1.5" />
+        <rect x="92" y="150" width="136" height="40" rx="12" fill="#ffffff" opacity="0.4" stroke={dark} stroke-width="1.5" />
+        <line x1="92" y1="190" x2="228" y2="190" stroke={dark} stroke-width="1.5" opacity="0.6" />
+        <circle cx="160" cy="240" r="26" fill={swatch} opacity="0.75" />
+        <circle cx="160" cy="240" r="26" fill={`url(#glow-${uid})`} />
+      </g>
+    )}
+
+    {kind === "tape" && (
+      <g>
+        <circle cx="160" cy="210" r="78" fill={`url(#body-${uid})`} />
+        <circle cx="160" cy="210" r="78" fill="none" stroke={darker} stroke-width="2" opacity="0.4" />
+        <circle cx="160" cy="210" r="34" fill={`url(#bg-${uid})`} />
+        <circle cx="160" cy="210" r="34" fill="none" stroke={dark} stroke-width="1.5" opacity="0.5" />
+        <path d="M238 196 l46 -10 v26 l-46 -4 z" fill={shade(swatch, 0.35)} opacity="0.85" />
+        <path d="M82 210 a78 78 0 0 1 18 -49" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.25" stroke-linecap="round" />
+      </g>
+    )}
+
+    <rect width="320" height="400" fill={`url(#glow-${uid})`} />
+    <text x="288" y="378" text-anchor="end" font-family="Inter, sans-serif" font-size="9" letter-spacing="2" fill="#1C1A17" opacity="0.28">PDM</text>
+  </svg>
+</div>

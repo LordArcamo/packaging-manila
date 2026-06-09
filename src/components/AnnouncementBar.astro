@@ -1,0 +1,20 @@
+---
+import { site } from "../data/site";
+---
+
+<div class="bg-ink text-paper">
+  <div class="container-px flex h-9 items-center justify-center gap-x-6 text-[0.74rem] tracking-wide">
+    <p class="flex items-center gap-2">
+      <span class="hidden h-1.5 w-1.5 rounded-full bg-clay sm:inline-block"></span>
+      Low minimum orders on custom packaging
+    </p>
+    <span class="hidden h-3 w-px bg-paper/20 sm:inline-block"></span>
+    <a href={site.contact.landlineHref} class="hidden link-underline sm:inline">
+      {site.contact.landline}
+    </a>
+    <span class="hidden h-3 w-px bg-paper/20 md:inline-block"></span>
+    <a href="/custom-packaging" class="hidden link-underline md:inline">
+      Get a free quote &rarr;
+    </a>
+  </div>
+</div>

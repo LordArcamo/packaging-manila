@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAF8F3"/>
+      <stop offset="1" stop-color="#EFE7D8"/>
+    </linearGradient>
+    <linearGradient id="p1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C8784F"/><stop offset="1" stop-color="#974E2E"/>
+    </linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6E5C49"/><stop offset="1" stop-color="#4A3B2E"/>
+    </linearGradient>
+    <linearGradient id="p3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5B6149"/><stop offset="1" stop-color="#3E462F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- mark -->
+  <g transform="translate(96,86)">
+    <rect width="58" height="58" rx="13" fill="#1C1A17"/>
+    <g fill="none" stroke="#B4633E" stroke-width="3" stroke-linejoin="round" transform="translate(13,12)">
+      <path d="M3 8h26l-2.2 22.5a1.6 1.6 0 0 1-1.6 1.5H6.8a1.6 1.6 0 0 1-1.6-1.5L3 8Z"/>
+      <path d="M1.5 4.4 3 8h26l1.5-3.6"/>
+    </g>
+  </g>
+  <text x="170" y="116" font-family="Georgia, serif" font-size="34" fill="#1C1A17">Packaging Depot</text>
+  <text x="170" y="142" font-family="Inter, system-ui, sans-serif" font-size="15" letter-spacing="6" fill="#6B655B">MANILA</text>
+
+  <!-- headline -->
+  <text x="96" y="320" font-family="Georgia, serif" font-size="78" fill="#1C1A17">Premium packaging,</text>
+  <text x="96" y="404" font-family="Georgia, serif" font-size="78" fill="#974E2E">made approachable.</text>
+  <text x="96" y="470" font-family="Inter, system-ui, sans-serif" font-size="26" fill="#44403A">Pouches · Coffee bags · Vacuum bags · Custom packaging</text>
+
+  <text x="96" y="556" font-family="Inter, system-ui, sans-serif" font-size="20" fill="#6B655B">Low minimum orders · Nationwide shipping · packagingdepotmanila.com</text>
+
+  <!-- pouch trio -->
+  <g transform="translate(815,150)">
+    <g transform="translate(220,40)">
+      <rect x="0" y="14" width="120" height="300" rx="14" fill="url(#p3)"/>
+      <rect x="0" y="0" width="120" height="20" rx="4" fill="#34463D"/>
+      <rect x="28" y="90" width="64" height="150" rx="8" fill="#D9DCCF"/>
+    </g>
+    <g transform="translate(110,10)">
+      <rect x="0" y="14" width="130" height="330" rx="15" fill="url(#p2)"/>
+      <rect x="0" y="0" width="130" height="22" rx="4" fill="#332720"/>
+      <rect x="30" y="100" width="70" height="160" rx="8" fill="#E7DCCB"/>
+    </g>
+    <g transform="translate(0,40)">
+      <rect x="0" y="14" width="124" height="300" rx="14" fill="url(#p1)"/>
+      <rect x="0" y="0" width="124" height="20" rx="4" fill="#7A3F25"/>
+      <rect x="28" y="92" width="68" height="150" rx="8" fill="#F0DCCB"/>
+    </g>
+  </g>
+</svg>

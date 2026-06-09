@@ -1,0 +1,27 @@
+---
+interface Props {
+  tone?: "ink" | "paper";
+  class?: string;
+}
+const { tone = "ink", class: className = "" } = Astro.props;
+const main = tone === "paper" ? "#FAF8F3" : "#1C1A17";
+const sub = tone === "paper" ? "rgba(250,248,243,0.65)" : "#6B655B";
+---
+
+<a href="/" class={`group inline-flex items-center gap-2.5 ${className}`} aria-label="Packaging Depot Manila — home">
+  <span class="grid h-9 w-9 place-items-center rounded-lg bg-clay/12 text-clay transition group-hover:bg-clay group-hover:text-white">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 7h12l-1 13.5a1 1 0 0 1-1 .9H8a1 1 0 0 1-1-.9L6 7Z" />
+      <path d="M5 5.2 6 7h12l1-1.8" />
+      <path d="M10.5 12.5h3" />
+    </svg>
+  </span>
+  <span class="leading-none">
+    <span class="block font-display text-[1.12rem] font-medium tracking-tightish" style={`color:${main}`}>
+      Packaging Depot
+    </span>
+    <span class="mt-0.5 block text-[0.6rem] font-semibold uppercase tracking-[0.34em]" style={`color:${sub}`}>
+      Manila
+    </span>
+  </span>
+</a>

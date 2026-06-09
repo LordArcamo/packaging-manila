@@ -1,0 +1,78 @@
+---
+import Logo from "./Logo.astro";
+import { site, nav } from "../data/site";
+import { collections } from "../data/catalog";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-ink text-paper/80">
+  <div class="container-px grid gap-12 py-16 md:grid-cols-12">
+    <div class="md:col-span-4">
+      <Logo tone="paper" />
+      <p class="mt-5 max-w-xs text-sm leading-relaxed text-paper/60">
+        Premium pouches, coffee bags, vacuum bags, and custom packaging for
+        Filipino food and lifestyle brands — competitive pricing, low minimums,
+        fast turnaround.
+      </p>
+      <div class="mt-6 flex gap-3">
+        <a href={site.socials.facebook} target="_blank" rel="noopener" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-full border border-paper/15 transition hover:border-paper/60 hover:bg-paper/5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2a1 1 0 0 1 1-1Z"/></svg>
+        </a>
+        <a href={site.socials.instagram} target="_blank" rel="noopener" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-paper/15 transition hover:border-paper/60 hover:bg-paper/5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="md:col-span-2">
+      <h3 class="text-xs font-semibold uppercase tracking-widest2 text-paper/45">Shop</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {collections.slice(0, 6).map((c) => (
+          <li><a href={`/collections/${c.slug}`} class="text-paper/70 transition hover:text-paper">{c.name}</a></li>
+        ))}
+        <li><a href="/shop" class="text-clay-soft transition hover:text-paper">All products &rarr;</a></li>
+      </ul>
+    </div>
+
+    <div class="md:col-span-2">
+      <h3 class="text-xs font-semibold uppercase tracking-widest2 text-paper/45">Company</h3>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {nav.primary.filter((l) => l.href !== "/shop").map((l) => (
+          <li><a href={l.href} class="text-paper/70 transition hover:text-paper">{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="md:col-span-4">
+      <h3 class="text-xs font-semibold uppercase tracking-widest2 text-paper/45">Get in touch</h3>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li>
+          <a href={site.contact.landlineHref} class="text-paper/80 transition hover:text-paper">{site.contact.landline}</a>
+          <span class="text-paper/40"> · landline</span>
+        </li>
+        {site.contact.mobiles.map((m) => (
+          <li><a href={m.href} class="text-paper/70 transition hover:text-paper">{m.label}</a></li>
+        ))}
+        <li><a href={site.contact.emailHref} class="text-paper/80 transition hover:text-paper">{site.contact.email}</a></li>
+      </ul>
+      <div class="mt-5 rounded-xl border border-paper/12 p-4">
+        <p class="text-xs font-semibold uppercase tracking-widest2 text-paper/45">Hours</p>
+        <ul class="mt-2 space-y-1 text-sm">
+          {site.hours.map((h) => (
+            <li class="flex justify-between gap-4">
+              <span class="text-paper/60">{h.day}</span>
+              <span class="text-paper/80">{h.time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-paper/12">
+    <div class="container-px flex flex-col items-center justify-between gap-3 py-6 text-xs text-paper/45 sm:flex-row">
+      <p>&copy; {year} {site.legalName}. {site.address.locality}, {site.address.country}.</p>
+      <p>Payments via bank deposit / transfer · Nationwide shipping</p>
+    </div>
+  </div>
+</footer>

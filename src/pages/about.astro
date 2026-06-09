@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CTASection from "../components/CTASection.astro";
+import ProductPlaceholder from "../components/ProductPlaceholder.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import { breadcrumb } from "../lib/schema";
+
+const crumb = breadcrumb([
+  { name: "Home", url: "/" },
+  { name: "About", url: "/about" },
+]);
+
+const values = [
+  { icon: "scale", title: "Accessible by design", text: "Low minimums and clear pricing so brands at any stage can package well — not just the big players." },
+  { icon: "sparkles", title: "Quality you can feel", text: "Food-grade films, clean seals, and finishes that look premium on the shelf and hold up in real use." },
+  { icon: "phone", title: "Genuinely helpful", text: "Accommodating staff who help you choose the right format, size, and finish — no jargon, no pressure." },
+  { icon: "truck", title: "Dependable delivery", text: "Reliable lead times and nationwide shipping, so you can plan launches and restocks with confidence." },
+];
+---
+
+<Layout
+  title="About"
+  description="Packaging Depot Manila supplies quality packaging to Filipino businesses at every growth stage — from first-run startups to established brands."
+  jsonld={[crumb]}
+>
+  <section class="container-px py-16 lg:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <nav class="mb-5 text-xs text-ink-muted" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-ink">Home</a> <span class="mx-1.5">/</span>
+          <span class="text-ink-soft">About</span>
+        </nav>
+        <p class="eyebrow">Our story</p>
+        <h1 class="mt-4 text-balance text-4xl sm:text-5xl lg:text-6xl">Quality packaging for businesses at every stage</h1>
+        <p class="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-soft">
+          Packaging Depot Manila exists to make great packaging accessible. We
+          supply pouches, bags, and custom packaging to Filipino food and
+          lifestyle brands — pairing competitive pricing with refreshingly low
+          minimums, so a first-time maker and an established brand can both order
+          with confidence.
+        </p>
+      </div>
+      <div class="relative mx-auto aspect-square w-full max-w-sm">
+        <div class="absolute left-0 top-6 h-[70%] w-[55%] -rotate-6 overflow-hidden rounded-2xl border border-line shadow-soft">
+          <ProductPlaceholder kind="pouch" swatch="#B4633E" label="PDM" class="h-full w-full" />
+        </div>
+        <div class="absolute right-0 bottom-0 h-[78%] w-[55%] rotate-3 overflow-hidden rounded-2xl border border-line shadow-lift">
+          <ProductPlaceholder kind="box" swatch="#5B6149" label="Depot" class="h-full w-full" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="border-y border-line bg-paper-soft/50">
+    <div class="container-px grid grid-cols-2 gap-8 py-12 sm:grid-cols-4">
+      {site.stats.map((s) => (
+        <div class="text-center">
+          <p class="font-display text-3xl text-clay-deep sm:text-4xl">{s.value}</p>
+          <p class="mt-1 text-sm text-ink-muted">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="container-px py-20 lg:py-28">
+    <SectionHeading eyebrow="What we stand for" title="How we work with brands" align="center" class="mx-auto" />
+    <div class="mt-12 grid gap-6 sm:grid-cols-2">
+      {values.map((v, i) => (
+        <div class="flex gap-5 rounded-xl2 border border-line bg-white p-6" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-clay/10 text-clay-deep"><Icon name={v.icon} size={22} /></span>
+          <div>
+            <h3 class="font-display text-lg">{v.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{v.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Mission band -->
+  <section class="container-px pb-8">
+    <div class="rounded-[2rem] bg-paper-soft px-6 py-16 text-center sm:px-12">
+      <p class="mx-auto max-w-3xl text-balance font-display text-2xl leading-snug text-ink sm:text-3xl">
+        "We're here to provide quality packaging solutions for businesses at all
+        growth stages — and to make the whole process feel easy."
+      </p>
+      <p class="mt-5 text-sm uppercase tracking-widest2 text-ink-muted">— The Packaging Depot Manila team</p>
+    </div>
+  </section>
+
+  <CTASection />
+  <div class="pb-24"></div>
+</Layout>

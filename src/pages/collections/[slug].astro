@@ -1,0 +1,101 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import CTASection from "../../components/CTASection.astro";
+import ProductPlaceholder from "../../components/ProductPlaceholder.astro";
+import { collections, productsIn, type Collection } from "../../data/catalog";
+import { placeholderKind } from "../../lib/visual";
+import { breadcrumb } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return collections.map((c) => ({
+    params: { slug: c.slug },
+    props: { collection: c },
+  }));
+}
+
+interface Props {
+  collection: Collection;
+}
+const { collection } = Astro.props;
+const items = productsIn(collection.slug);
+const others = collections.filter((c) => c.slug !== collection.slug).slice(0, 4);
+
+const crumb = breadcrumb([
+  { name: "Home", url: "/" },
+  { name: "Shop", url: "/shop" },
+  { name: collection.name, url: `/collections/${collection.slug}` },
+]);
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: collection.name,
+  description: collection.short,
+  url: new URL(`/collections/${collection.slug}`, Astro.site).href,
+};
+---
+
+<Layout
+  title={collection.name}
+  description={collection.short}
+  jsonld={[crumb, collectionSchema]}
+>
+  <section class="border-b border-line bg-paper-soft/50">
+    <div class="container-px grid items-center gap-10 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:py-20">
+      <div>
+        <nav class="mb-5 text-xs text-ink-muted" aria-label="Breadcrumb">
+          <a href="/" class="hover:text-ink">Home</a> <span class="mx-1.5">/</span>
+          <a href="/shop" class="hover:text-ink">Shop</a> <span class="mx-1.5">/</span>
+          <span class="text-ink-soft">{collection.name}</span>
+        </nav>
+        <h1 class="text-balance text-4xl sm:text-5xl">{collection.name}</h1>
+        <p class="mt-4 max-w-xl text-pretty text-lg text-ink-soft">{collection.short}</p>
+        <p class="mt-3 text-sm text-ink-muted">{items.length} {items.length === 1 ? "product" : "products"}</p>
+      </div>
+      <div class="relative mx-auto aspect-[5/4] w-full max-w-sm overflow-hidden rounded-2xl border border-line shadow-soft">
+        <ProductPlaceholder kind={placeholderKind("", collection.slug)} swatch={collection.swatch} label={collection.name} class="h-full w-full" />
+      </div>
+    </div>
+  </section>
+
+  <section class="container-px py-12 lg:py-16">
+    <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((p, i) => (
+        <div data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <ProductCard product={p} />
+        </div>
+      ))}
+    </div>
+
+    <!-- SEO-rich description -->
+    <div class="mx-auto mt-16 max-w-prose2">
+      <h2 class="font-display text-2xl">About our {collection.name.toLowerCase()}</h2>
+      <p class="mt-4 text-pretty leading-relaxed text-ink-soft">{collection.description}</p>
+    </div>
+  </section>
+
+  <!-- Other collections -->
+  <section class="border-t border-line bg-paper-soft/40 py-16">
+    <div class="container-px">
+      <h2 class="font-display text-2xl">Browse other categories</h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {others.map((c) => (
+          <a href={`/collections/${c.slug}`} class="group flex flex-col overflow-hidden rounded-xl2 border border-line bg-white transition hover:shadow-lift">
+            <div class="aspect-[16/10] overflow-hidden bg-paper-soft">
+              <div class="h-full w-full transition-transform duration-700 ease-smooth group-hover:scale-105">
+                <ProductPlaceholder kind={placeholderKind("", c.slug)} swatch={c.swatch} label={c.name} class="h-full w-full" />
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="font-display text-lg">{c.name}</h3>
+              <p class="mt-1 text-sm text-ink-muted">{c.short}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+  <div class="pb-24"></div>
+</Layout>
